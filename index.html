@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>💌 ကျွန်တော့်ရဲ့ တောင်းပန်စာ</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@300;400;700;900&display=swap');
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  :root {
+    --pink: #e91e63;
+    --light-pink: #fce4ec;
+    --cream: #fff8e1;
+    --brown: #5d4037;
+    --dark-brown: #3e2723;
+    --gold: #ffb300;
+    --retro-red: #c62828;
+    --retro-orange: #ff6f00;
+    --retro-yellow: #fdd835;
+    --retro-green: #2e7d32;
+    --retro-blue: #1565c0;
+    --retro-purple: #6a1b9a;
+    --retro-teal: #00838f;
+  }
+
+  body {
+    font-family: 'Noto Sans Myanmar', sans-serif;
+    background: var(--cream);
+    overflow-x: hidden;
+    cursor: default;
+    min-height: 100vh;
+  }
+
+  /* ===== RETRO SCANLINE OVERLAY ===== */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.03) 2px,
+      rgba(0,0,0,0.03) 4px
+    );
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* ===== FLOATING HEARTS BACKGROUND ===== */
+  .floating-hearts {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .floating-heart {
+    position: absolute;
+    font-size: 20px;
+    opacity: 0.15;
+    animation: floatUp linear infinite;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) rotate(0deg) scale(1); opacity: 0; }
+    10% { opacity: 0.15; }
+    90% { opacity: 0.15; }
+    100% { transform: translateY(-10vh) rotate(360deg) scale(0.5); opacity: 0; }
+  }
+
+  /* ===== TOUCH HEARTS ===== */
+  .touch-heart {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    font-size: 24px;
+    animation: touchHeartAnim 1.5s ease-out forwards;
+  }
+
+  @keyframes touchHeartAnim {
+    0% { transform: scale(0) rotate(0deg); opacity: 1; }
+    50% { transform: scale(1.2) rotate(-15deg); opacity: 0.8; }
+    100% { transform: scale(0.5) translateY(-80px) rotate(15deg); opacity: 0; }
+  }
+
+  /* ===== INTRO SCREEN ===== */
+  .intro-screen {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #1a0a0a 0%, #2d1117 50%, #1a0a0a 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    transition: opacity 1s ease, transform 1s ease;
+  }
+
+  .intro-screen.hidden {
+    opacity: 0;
+    transform: scale(1.1);
+    pointer-events: none;
+  }
+
+  .intro-envelope {
+    width: 120px;
+    height: 90px;
+    position: relative;
+    cursor: pointer;
+    animation: envelopePulse 2s ease-in-out infinite;
+    margin-bottom: 30px;
+  }
+
+  @keyframes envelopePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+
+  .envelope-body {
+    width: 120px;
+    height: 80px;
+    background: linear-gradient(145deg, #e91e63, #c62828);
+    border-radius: 5px;
+    position: absolute;
+    bottom: 0;
+    box-shadow: 0 5px 25px rgba(233, 30, 99, 0.4);
+  }
+
+  .envelope-flap {
+    width: 0;
+    height: 0;
+    border-left: 60px solid transparent;
+    border-right: 60px solid transparent;
+    border-top: 50px solid #ad1457;
+    position: absolute;
+    top: 0;
+    animation: flapOpen 3s ease-in-out infinite;
+    transform-origin: top center;
+  }
+
+  @keyframes flapOpen {
+    0%, 20% { transform: rotateX(0deg); }
+    40%, 60% { transform: rotateX(-30deg); }
+    80%, 100% { transform: rotateX(0deg); }
+  }
+
+  .envelope-heart {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -30%);
+    font-size: 30px;
+    z-index: 2;
+    animation: heartBeat 1.5s ease-in-out infinite;
+  }
+
+  @keyframes heartBeat {
+    0%, 100% { transform: translate(-50%, -30%) scale(1); }
+    15% { transform: translate(-50%, -30%) scale(1.3); }
+    30% { transform: translate(-50%, -30%) scale(1); }
+    45% { transform: translate(-50%, -30%) scale(1.2); }
+  }
+
+  .intro-text {
+    color: #f8bbd0;
+    font-size: 16px;
+    text-align: center;
+    animation: fadeInUp 1s ease 0.5s both;
+    margin-top: 10px;
+  }
+
+  .intro-text span {
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .intro-open-btn {
+    margin-top: 25px;
+    padding: 15px 45px;
+    background: linear-gradient(145deg, var(--pink), var(--retro-red));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Noto Sans Myanmar', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 25px rgba(233, 30, 99, 0.5);
+    animation: fadeInUp 1s ease 1s both;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .intro-open-btn::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+    animation: shimmer 3s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { transform: translateX(-100%) rotate(45deg); }
+    100% { transform: translateX(100%) rotate(45deg); }
+  }
+
+  .intro-open-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 35px rgba(233, 30, 99, 0.6);
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== MAIN CONTENT ===== */
+  .main-content {
+    display: none;
+    opacity: 0;
+    transition: opacity 1s ease;
+  }
+
+  .main-content.visible {
+    display: block;
+    opacity: 1;
+  }
+
+  /* ===== RETRO HEADER ===== */
+  .retro-header {
+    background: linear-gradient(180deg, #8b0000 0%, #c62828 50%, #8b0000 100%);
+    padding: 40px 20px 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 6px solid var(--gold);
+  }
+
+  .retro-header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 20px,
+      rgba(255,255,255,0.03) 20px,
+      rgba(255,255,255,0.03) 40px
+    );
+  }
+
+  .header-badge {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--dark-brown);
+    padding: 8px 25px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .retro-header h1 {
+    color: white;
+    font-size: 28px;
+    font-weight: 900;
+    text-shadow: 3px 3px 0 rgba(0,0,0,0.3);
+    position: relative;
+    z-index: 2;
+    line-height: 1.6;
+  }
+
+  .retro-header h1 .highlight {
+    color: var(--gold);
+    position: relative;
+  }
+
+  .retro-header h1 .highlight::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--gold);
+    border-radius: 2px;
+  }
+
+  .header-hearts {
+    position: absolute;
+    top: 10px;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .header-heart-float {
+    position: absolute;
+    font-size: 18px;
+    opacity: 0.3;
+    animation: headerHeartFloat 6s ease-in-out infinite;
+  }
+
+  @keyframes headerHeartFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(10deg); }
+  }
+
+  /* ===== SECTION STYLES ===== */
+  .section {
+    padding: 40px 20px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .section-divider {
+    text-align: center;
+    padding: 15px 0;
+    position: relative;
+  }
+
+  .section-divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 10%;
+    width: 35%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--pink), transparent);
+  }
+
+  .section-divider::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 10%;
+    width: 35%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--pink), transparent);
+  }
+
+  .section-divider span {
+    font-size: 28px;
+    margin: 0 10px;
+  }
+
+  /* ===== RETRO CARD ===== */
+  .retro-card {
+    background: white;
+    border-radius: 15px;
+    padding: 30px 25px;
+    margin: 0 auto 30px;
+    max-width: 600px;
+    box-shadow:
+      0 2px 0 #e0e0e0,
+      0 4px 0 #d0d0d0,
+      0 6px 0 #c0c0c0,
+      0 8px 25px rgba(0,0,0,0.1);
+    position: relative;
+    overflow: hidden;
+    border: 3px solid var(--brown);
+  }
+
+  .retro-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, var(--retro-red), var(--retro-orange), var(--retro-yellow), var(--retro-green), var(--retro-blue), var(--retro-purple), var(--pink));
+  }
+
+  .retro-card .card-icon {
+    font-size: 50px;
+    text-align: center;
+    margin-bottom: 20px;
+    animation: cardIconBounce 3s ease-in-out infinite;
+  }
+
+  @keyframes cardIconBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .retro-card h2 {
+    font-size: 22px;
+    font-weight: 900;
+    margin-bottom: 15px;
+    text-align: center;
+    position: relative;
+  }
+
+  .retro-card p {
+    font-size: 15px;
+    line-height: 2;
+    color: #444;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  /* ===== COLORFUL TEXT CLASSES ===== */
+  .text-red { color: var(--retro-red); font-weight: 700; }
+  .text-orange { color: var(--retro-orange); font-weight: 700; }
+  .text-yellow { color: #f9a825; font-weight: 700; }
+  .text-green { color: var(--retro-green); font-weight: 700; }
+  .text-blue { color: var(--retro-blue); font-weight: 700; }
+  .text-purple { color: var(--retro-purple); font-weight: 700; }
+  .text-pink { color: var(--pink); font-weight: 700; }
+  .text-teal { color: var(--retro-teal); font-weight: 700; }
+  .text-brown { color: var(--brown); font-weight: 700; }
+  .text-gold { color: var(--gold); font-weight: 700; }
+
+  /* ===== LETTER SECTION ===== */
+  .letter-paper {
+    background: linear-gradient(180deg, #fffde7 0%, #fff8e1 100%);
+    border-radius: 5px;
+    padding: 35px 25px;
+    margin: 0 auto 30px;
+    max-width: 600px;
+    position: relative;
+    border: 2px dashed #d7ccc8;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+  }
+
+  .letter-paper::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 25px;
+    right: 25px;
+    bottom: 20px;
+    background: repeating-linear-gradient(
+      180deg,
+      transparent,
+      transparent 31px,
+      #e0e0e0 31px,
+      #e0e0e0 32px
+    );
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
+  .letter-paper .date {
+    text-align: right;
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+
+  .letter-paper .greeting {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--pink);
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .letter-paper .body-text {
+    font-size: 15px;
+    line-height: 2.2;
+    color: #333;
+    position: relative;
+    z-index: 2;
+  }
+
+  .letter-paper .signature {
+    text-align: right;
+    margin-top: 25px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--retro-red);
+    position: relative;
+    z-index: 2;
+  }
+
+  .letter-paper .signature .heart-sign {
+    display: inline-block;
+    animation: heartBeat 1.5s ease-in-out infinite;
+  }
+
+  /* ===== PHOTO GALLERY ===== */
+  .photo-gallery {
+    max-width: 600px;
+    margin: 0 auto 30px;
+  }
+
+  .gallery-title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 900;
+    margin-bottom: 25px;
+  }
+
+  .photo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+
+  .photo-frame {
+    background: white;
+    border: 4px solid var(--brown);
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow:
+      0 3px 0 #bcaaa4,
+      0 6px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .photo-frame:hover {
+    transform: rotate(-2deg) scale(1.03);
+  }
+
+  .photo-frame:nth-child(even):hover {
+    transform: rotate(2deg) scale(1.03);
+  }
+
+  .photo-placeholder {
+    width: 100%;
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .photo-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 5px;
+  }
+
+  .photo-placeholder .placeholder-icon {
+    font-size: 40px;
+    margin-bottom: 8px;
+  }
+
+  .photo-placeholder .placeholder-text {
+    font-size: 11px;
+    color: #999;
+    font-weight: 700;
+  }
+
+  .photo-caption {
+    text-align: center;
+    font-size: 12px;
+    color: var(--brown);
+    margin-top: 8px;
+    font-weight: 700;
+  }
+
+  .photo-frame.full-width {
+    grid-column: 1 / -1;
+  }
+
+  .photo-frame.full-width .photo-placeholder {
+    aspect-ratio: 2/1;
+  }
+
+  /* ===== TIMELINE ===== */
+  .timeline {
+    max-width: 600px;
+    margin: 0 auto 30px;
+    position: relative;
+    padding-left: 30px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, var(--pink), var(--retro-purple), var(--retro-blue));
+    border-radius: 2px;
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 25px;
+    padding-left: 25px;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.6s ease;
+  }
+
+  .timeline-item.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -24px;
+    top: 8px;
+    width: 14px;
+    height: 14px;
+    background: var(--pink);
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: 0 0 0 3px var(--pink);
+  }
+
+  .timeline-item .time-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--pink);
+    margin-bottom: 5px;
+  }
+
+  .timeline-item .time-text {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #555;
+  }
+
+  /* ===== PROMISES SECTION ===== */
+  .promises-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    max-width: 600px;
+    margin: 0 auto 30px;
+  }
+
+  .promise-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px 15px;
+    text-align: center;
+    border: 3px solid;
+    transition: transform 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .promise-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .promise-card:nth-child(1) { border-color: var(--retro-red); }
+  .promise-card:nth-child(2) { border-color: var(--retro-orange); }
+  .promise-card:nth-child(3) { border-color: var(--retro-yellow); }
+  .promise-card:nth-child(4) { border-color: var(--retro-green); }
+  .promise-card:nth-child(5) { border-color: var(--retro-blue); }
+  .promise-card:nth-child(6) { border-color: var(--retro-purple); }
+
+  .promise-card .promise-icon {
+    font-size: 35px;
+    margin-bottom: 10px;
+  }
+
+  .promise-card .promise-text {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #444;
+    font-weight: 600;
+  }
+
+  /* ===== REASON LIST ===== */
+  .reason-list {
+    max-width: 600px;
+    margin: 0 auto 30px;
+    list-style: none;
+  }
+
+  .reason-list li {
+    background: white;
+    border-radius: 10px;
+    padding: 18px 20px 18px 50px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #444;
+    position: relative;
+    border-left: 4px solid var(--pink);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+  }
+
+  .reason-list li.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reason-list li .reason-num {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    background: var(--pink);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+  }
+
+  /* ===== BUTTONS SECTION ===== */
+  .buttons-section {
+    text-align: center;
+    padding: 50px 20px 60px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .buttons-title {
+    font-size: 22px;
+    font-weight: 900;
+    margin-bottom: 10px;
+    color: var(--dark-brown);
+  }
+
+  .buttons-subtitle {
+    font-size: 14px;
+    color: #888;
+    margin-bottom: 30px;
+  }
+
+  .btn-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-accept {
+    padding: 18px 45px;
+    background: linear-gradient(145deg, var(--pink), #c62828);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Noto Sans Myanmar', sans-serif;
+    font-size: 18px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow:
+      0 4px 0 #880e4f,
+      0 8px 25px rgba(233, 30, 99, 0.4);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-accept::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255,255,255,0.15), transparent);
+    animation: shimmer 2.5s infinite;
+  }
+
+  .btn-accept:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      0 7px 0 #880e4f,
+      0 12px 35px rgba(233, 30, 99, 0.5);
+  }
+
+  .btn-accept:active {
+    transform: translateY(2px);
+    box-shadow:
+      0 2px 0 #880e4f,
+      0 4px 15px rgba(233, 30, 99, 0.3);
+  }
+
+  .btn-no-accept {
+    padding: 18px 45px;
+    background: linear-gradient(145deg, #757575, #424242);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Noto Sans Myanmar', sans-serif;
+    font-size: 18px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow:
+      0 4px 0 #212121,
+      0 8px 25px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+    position: relative;
+  }
+
+  .btn-no-accept:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      0 7px 0 #212121,
+      0 12px 35px rgba(0,0,0,0.4);
+  }
+
+  .btn-no-accept:active {
+    transform: translateY(2px);
+    box-shadow:
+      0 2px 0 #212121,
+      0 4px 15px rgba(0,0,0,0.2);
+  }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.7);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 20000;
+    backdrop-filter: blur(5px);
+  }
+
+  .modal-overlay.active {
+    display: flex;
+  }
+
+  .modal-content {
+    background: white;
+    border-radius: 20px;
+    padding: 40px 30px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    animation: modalPop 0.5s ease;
+    position: relative;
+    border: 4px solid var(--pink);
+  }
+
+  @keyframes modalPop {
+    0% { transform: scale(0.5) rotate(-5deg); opacity: 0; }
+    70% { transform: scale(1.05) rotate(1deg); }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+
+  .modal-content .modal-icon {
+    font-size: 70px;
+    margin-bottom: 15px;
+    animation: modalIconBounce 1s ease-in-out infinite;
+  }
+
+  @keyframes modalIconBounce {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    25% { transform: scale(1.1) rotate(-5deg); }
+    75% { transform: scale(1.1) rotate(5deg); }
+  }
+
+  .modal-content h3 {
+    font-size: 22px;
+    font-weight: 900;
+    margin-bottom: 10px;
+    color: var(--dark-brown);
+  }
+
+  .modal-content p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #666;
+    margin-bottom: 20px;
+  }
+
+  .modal-close {
+    padding: 12px 35px;
+    background: var(--pink);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-family: 'Noto Sans Myanmar', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .modal-close:hover {
+    background: #c62828;
+    transform: scale(1.05);
+  }
+
+  /* ===== CONFETTI ===== */
+  .confetti-piece {
+    position: fixed;
+    z-index: 30000;
+    pointer-events: none;
+    animation: confettiFall linear forwards;
+  }
+
+  @keyframes confettiFall {
+    0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ===== MUSIC TOGGLE ===== */
+  .music-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    background: var(--pink);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
+    z-index: 5000;
+    box-shadow: 0 3px 15px rgba(233, 30, 99, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+  }
+
+  .music-toggle:hover {
+    transform: scale(1.1);
+  }
+
+  .music-toggle.playing {
+    animation: musicPulse 1s ease-in-out infinite;
+  }
+
+  @keyframes musicPulse {
+    0%, 100% { box-shadow: 0 3px 15px rgba(233, 30, 99, 0.4); }
+    50% { box-shadow: 0 3px 25px rgba(233, 30, 99, 0.7); }
+  }
+
+  /* ===== SCROLL ANIMATIONS ===== */
+  .scroll-animate {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+  }
+
+  .scroll-animate.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===== RETRO FOOTER ===== */
+  .retro-footer {
+    background: linear-gradient(180deg, var(--dark-brown), #1a0a0a);
+    color: #bcaaa4;
+    text-align: center;
+    padding: 40px 20px;
+    border-top: 6px solid var(--gold);
+    position: relative;
+  }
+
+  .retro-footer .footer-hearts {
+    font-size: 30px;
+    text-align: right;
+    margin-bottom: 5px;
+    animation: heartBeat 2s ease-in-out infinite;
+  }
+
+  .retro-footer p {
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 8px;
+  }
+
+  .retro-footer .footer-forever {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-top: 15px;
+  }
+
+  /* ===== PIXEL DECORATION ===== */
+  .pixel-border {
+    image-rendering: pixelated;
+  }
+
+  .retro-stamp {
+    display: inline-block;
+    border: 3px solid var(--retro-red);
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--retro-red);
+    font-size: 11px;
+    font-weight: 900;
+    transform: rotate(-15deg);
+    margin: 15px auto;
+    text-align: center;
+    line-height: 1.3;
+    opacity: 0.7;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 480px) {
+    .retro-header h1 {
+      font-size: 22px;
+    }
+
+    .promises-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .btn-container {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .btn-accept, .btn-no-accept {
+      width: 85%;
+      text-align: center;
+    }
+
+    .letter-paper {
+      padding: 25px 18px;
+    }
+
+    .retro-card {
+      padding: 25px 18px;
+    }
+  }
+
+  /* ===== STICKY LOVE BAR ===== */
+  .love-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(90deg, var(--retro-red), var(--pink), var(--retro-purple));
+    color: white;
+    text-align: center;
+    padding: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    z-index: 5000;
+    transform: translateY(100%);
+    transition: transform 0.5s ease;
+  }
+
+  .love-bar.show {
+    transform: translateY(0);
+  }
+
+  .love-bar .progress-bar {
+    width: 100%;
+    height: 3px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 2px;
+    margin-top: 5px;
+    overflow: hidden;
+  }
+
+  .love-bar .progress-fill {
+    height: 100%;
+    background: white;
+    border-radius: 2px;
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+
+  /* ===== SPARKLE TEXT ===== */
+  .sparkle {
+    position: relative;
+    display: inline-block;
+  }
+
+  .sparkle::after {
+    content: '✨';
+    position: absolute;
+    top: -10px;
+    right: -15px;
+    font-size: 12px;
+    animation: sparkleAnim 2s ease-in-out infinite;
+  }
+
+  @keyframes sparkleAnim {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.3; transform: scale(0.6); }
+  }
+
+  /* ===== TYPING ANIMATION ===== */
+  .typing-text {
+    overflow: hidden;
+    border-right: 3px solid var(--pink);
+    white-space: nowrap;
+    animation: typing 4s steps(40) 1s forwards, blink 0.8s step-end infinite;
+    width: 0;
+    display: inline-block;
+  }
+
+  @keyframes typing {
+    to { width: 100%; }
+  }
+
+  @keyframes blink {
+    50% { border-color: transparent; }
+  }
+
+  /* ===== COUNTER ===== */
+  .days-counter {
+    text-align: center;
+    margin: 20px 0;
+  }
+
+  .days-counter .count-number {
+    font-size: 60px;
+    font-weight: 900;
+    color: var(--retro-red);
+    text-shadow: 3px 3px 0 rgba(0,0,0,0.1);
+    line-height: 1;
+  }
+
+  .days-counter .count-label {
+    font-size: 14px;
+    color: #888;
+    font-weight: 700;
+  }
+
+  /* ===== RETRO TAGS ===== */
+  .retro-tag {
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    margin: 3px;
+  }
+
+  .tag-red { background: #ffebee; color: var(--retro-red); }
+  .tag-orange { background: #fff3e0; color: var(--retro-orange); }
+  .tag-green { background: #e8f5e9; color: var(--retro-green); }
+  .tag-blue { background: #e3f2fd; color: var(--retro-blue); }
+  .tag-purple { background: #f3e5f5; color: var(--retro-purple); }
+  .tag-pink { background: #fce4ec; color: var(--pink); }
+
+  /* ===== QUOTE BOX ===== */
+  .quote-box {
+    background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+    border-radius: 15px;
+    padding: 30px 25px;
+    margin: 0 auto 30px;
+    max-width: 600px;
+    text-align: center;
+    position: relative;
+    border: 3px solid var(--pink);
+  }
+
+  .quote-box::before {
+    content: '"';
+    position: absolute;
+    top: -15px;
+    left: 20px;
+    font-size: 60px;
+    color: var(--pink);
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .quote-box p {
+    font-size: 16px;
+    line-height: 2;
+    color: var(--dark-brown);
+    font-weight: 600;
+    font-style: italic;
+  }
+
+  .quote-box .quote-author {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--pink);
+    font-weight: 700;
+    font-style: normal;
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== INTRO SCREEN ===== -->
+<div class="intro-screen" id="introScreen">
+  <div class="intro-envelope" onclick="openEnvelope()">
+    <div class="envelope-flap"></div>
+    <div class="envelope-body"></div>
+    <div class="envelope-heart">💌</div>
+  </div>
+  <p class="intro-text">
+    <span>SI</span> အတွက် စာလွှာပုံးလေး ရောက်နေတယ်...<br>
+    ဖွင့်ကြည့်ပါနော် 🥺
+  </p>
+  <button class="intro-open-btn" onclick="openEnvelope()">
+    💝 စာလွှာ ဖွင့်မယ် 💝
+  </button>
+</div>
+
+<!-- ===== FLOATING HEARTS ===== -->
+<div class="floating-hearts" id="floatingHearts"></div>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div class="main-content" id="mainContent">
+
+  <!-- HEADER -->
+  <header class="retro-header">
+    <div class="header-hearts">
+      <span class="header-heart-float" style="top:10%;left:5%;animation-delay:0s;">💕</span>
+      <span class="header-heart-float" style="top:20%;left:90%;animation-delay:1s;">💗</span>
+      <span class="header-heart-float" style="top:60%;left:8%;animation-delay:2s;">💖</span>
+      <span class="header-heart-float" style="top:70%;left:92%;animation-delay:0.5s;">💓</span>
+      <span class="header-heart-float" style="top:40%;left:50%;animation-delay:1.5s;">💘</span>
+    </div>
+    <div class="header-badge">💌 LOVE LETTER 💌</div>
+    <h1>
+      ကျွန်တော့်ရဲ့ <span class="highlight">SI</span> ဆီ<br>
+      တောင်းပန်စာ <span class="sparkle">နှင့်</span><br>
+      <span style="color:var(--gold)">ရင်ဖွင့်စာလေး</span>
+    </h1>
+  </header>
+
+  <!-- DAYS COUNTER -->
+  <div class="section">
+    <div class="days-counter scroll-animate">
+      <div class="count-number" id="daysCount">90</div>
+      <div class="count-label">ရက်နီးပါးတောင်မှ တစိမ်းလို ခွဲခွာနေရတယ်...</div>
+      <div style="margin-top:10px;">
+        <span class="retro-tag tag-red">😢 စိတ်ပူနေတယ်</span>
+        <span class="retro-tag tag-pink">💔 သတိရနေတယ်</span>
+        <span class="retro-tag tag-purple">🥺 တွေ့ချင်တယ်</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIVIDER -->
+  <div class="section-divider">
+    <span>💌</span>
+  </div>
+
+  <!-- LETTER SECTION -->
+  <div class="section">
+    <div class="letter-paper scroll-animate">
+      <div class="date">📅 ယနေ့ရက်စွဲဖြင့်</div>
+      <div class="greeting">SI... 🥺💕</div>
+      <div class="body-text">
+        <p>
+          ကျွန်တော့်ရဲ့ <span class="text-pink">SI လေးနဲ့</span>...
+          Shata <span class="text-red"> 3 ram</span> asin npye mat nga.
+          ဒီ ၃လက ဘယ်လောက်လဲဆိုတော့... 
+          <span class="text-orange">၂၇၃၆၀၀ မိနစ်</span> ကျော်...
+          <span class="text-blue">၁၆၄,၁၆၀,၀၀၀ စက္ကန့်</span> ကျော်...
+        </p><br>
+        <p>
+          ဒီရက်တွေမှာ ကျွန်တော် <span class="text-purple">အရမ်းတောင်းပန်ကြောင်း</span>
+          အရင် ပြောမယ်နော်။  <span class="text-green">SI ကို ကျွန်တော် ဘယ်လောက်အလိုရှိတယ်၊</span>
+          ဘယ်လောက်ထိ အတိုင်းအတာရည်မှန်းလဲဆိုတဲ့ဟာကို <span class="text-teal">ကျွန်တော်ဘဲ အသိဆုံးပါ။</span>
+          Nga' အကြောင်း တွေးနေခဲ့တယ်... 😭
+        </p>
+        <p>
+          အချိန်တစ်ခုမှာ ကျွန်တော် <span class="text-green">အရမ်းလွန် ရက်စက်ပြီး၊ အကြောင်းတစုံတခုကြောင့်</span> 
+          အဆက်အသွယ်ဖြတ်လိုက်ရတာဟာ<span class="text-gold"> တကယ့်ကိုလူမဆန်တဲ့ဖြစ်ရပ်မျိုး လုပ်ခဲ့မိလိုက်တယ်၊</span>
+          <span class="text-purple">Nga'</span> အနေနဲ့ 
+          <span class="text-pink">ခွင့်လွှတ်ဖို့ မဖြစ်နိုင်တဲ့ ကိစ္စကို</span>
+          မတောင်းဆိုတော့ပါဘူး။<span class="text-red"> ဒါပေမယ့်..</span>...
+        </p>
+         <p>
+          ကျွန်တော် <span class="text-red">မှားခဲ့တယ်</span>လို့ 
+          ဝန်ခံချင်တယ်။ Nga' ကို <span class="text-orange">နာကျင်စေခဲ့တယ်</span>ဆိုတာ 
+          ကျွန်တော့်ဘဝမှာ အကြီးဆုံး <span class="text-pink">မှားယွင်းမှု</span> တစ်ခုပါ...
+        </p>
+      </div>
+      <div class="signature">
+        ကျွန်တော့်ရဲ့ SI ဆီသို့...<br>
+        <span class="heart-sign">❤️</span> စေလိုသူ
+      </div>
+    </div>
+  </div>
+
+  <!-- DIVIDER -->
+  <div class="section-divider">
+    <span>💝</span>
+  </div>
+
+  <!-- APOLOGY CARD -->
+  <div class="section">
+    <div class="retro-card scroll-animate">
+      <div class="card-icon">😢</div>
+      <h2>တွေးမိတဲ့  ခက်ခဲ့တဲ့အချိန်</h2>
+      <p>
+        <span class="text-purple">Nga' ဘဝမှာ အခက်ခဲဆုံးနဲ့ ကြမ်းတမ်းဆုံးအချိန်ကိုတောင်</span>
+        မထင်ထာတဲ့အချိန်တခုမှာ<span class="text-green"> ဖြတ်ကျော်နိုင်ခဲ့ပြီဘဲ </span>တချို့အရာတွေ ဘားမှဟုတ်တော့မယ် 
+        <span class="text-pink"> မထင်တော့ဘူးလို့ ခံယူထားတော့နော်။</span>
+      </p>
+      <p>
+        ဒီချိန်မှာ တောင်းပန်တယ်ဆိုတဲ့ <span class="text-pink">စကားလုံးနဲ့ မပြီးဘူးဆိုတာ အလိုလိုသဘောပေါက်လာပြီး </span>
+        ကျွန်တော့်ကိုယ် <span class="text-orange">ကျွန်တော်လဲ ရှက်လာပါတယ်။</span>
+      </p>
+      <p>
+         <span class="text-teal">လူတယောက် နှစ်နှစ်ခါခါ ထိခိုက်ခံစားပြီးခါမှ</span> ခုလိုပြန်ပြောနေတဲ့ 
+        အချိန်မှာ ကျွန်တော်ဟာ <span class="text-purple">အရမ်းကို လူမဆန်တဲ့သူတယောက် </span>ဖြစ်နင့် နေပြီးသားဆိုတာပါ။ 😔
+      </p>
+    </div>
+  </div>
+
+  <!-- QUOTE BOX -->
+  <div class="section">
+    <div class="quote-box scroll-animate">
+      <p>
+        "ချစ်ခြင်းမေတ္တာ
+        <span class="text-pink"> သံယောဇဥ်ကြိုးထုံးလေး</span> ရှုပ်ထွေးသွားတဲ့ အချိန်မှာ
+        <span class="text-green">လိုအပ်တာ နှစ်ယောက်စလုံး</span> ပါ "
+      </p>
+      <div class="quote-author"> - ✍️ -</div>
+    </div>
+  </div>
+
+  <!-- DIVIDER -->
+  <div class="section-divider">
+    <span>📸</span>
+  </div>
+
+  <!-- PHOTO GALLERY -->
+  <div class="section">
+    <div class="photo-gallery scroll-animate">
+      <h2 class="gallery-title">
+        📸 ကျွန်တော်တို့ရဲ့ <span class="text-pink">အမှတ်တရ</span> ပုံလေးတွေ 📸
+      </h2>
+      <div class="photo-grid">
+        <div class="photo-frame">
+          <div class="photo-placeholder">
+              <img src="img/03.jpg" alt="SI_selfie">
+          </div>
+          <div class="photo-caption">🤳 သူ့ selfie</div>
+        </div>
+        <div class="photo-frame">
+          <div class="photo-placeholder">
+            <img src="img/02.JPG" alt="food_photo">
+          </div>
+          <div class="photo-caption">🍲 အစားတလိုင်း</div>
+        </div>
+        <div class="photo-frame full-width">
+          <div class="photo-placeholder">
+            <img src="img/1.jpg" alt="momme">
+          </div>
+          <div class="photo-caption">🌸 သူ့ Momme</div>
+        </div>
+        <div class="photo-frame">
+          <div class="photo-placeholder">
+            <img src="img/04.png" alt="together">
+          </div>
+          <div class="photo-caption">💕 နှစ်ယောက်အတူရှိတဲ့ နေ့</div>
+        </div>
+        <div class="photo-frame">
+          <div class="photo-placeholder">
+           <img src="img/05.png" alt="dancing">
+          </div>
+          <div class="photo-caption">🕺 သူ က နေတာလေး</div>
+        </div>
+      </div>
+      <p style="text-align:center; margin-top:15px; font-size:13px; color:#999;">
+        📌 တချို့အရာတွေ မေ့ပစ်ချင်ပေမယ့် စိတ်ထဲမှာ စွဲထင်ကျန်နေတယ်...
+      </p>
+    </div>
+  </div>
+
+  <!-- DIVIDER -->
+  <div class="section-divider">
+    <span>💗</span>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="section">
+    <div class="retro-card scroll-animate" style="max-width:600px;margin:0 auto 30px;">
+      <h2>⏰ ကျွန်တော်တို့ရဲ့ <span class="text-pink">အချိန်</span></h2>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="time-label">🌟 ပထမဆုံး တွေ့သည့်နေ့</div>
+        <div class="time-text">
+          <span class="text-red">အဲနေ့ကနေ</span> ကျွန်တော့်ဘဝ 
+          အမှန်တကယ် စတင်ခဲ့တယ်... ✨
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="time-label">💕 ပထမဆုံး ချစ်ကြတဲ့နေ့</div>
+        <div class="time-text">
+          <span class="text-pink">"Nga' Tsawra ai"</span>လို့ပြောတဲ့
+          စကားလေးက ကျွန်တော့်ဘဝရဲ့ 
+          <span class="text-green">အကောင်းဆုံး ဆားမပါတဲ့ဟင်းတစ်ခွက်</span> ဖြစ်ခဲ့တယ်...
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="time-label">😢 အဆင်မပြေဖြစ်ခဲ့တဲ့နေ့</div>
+        <div class="time-text">
+          <span class="text-orange">အမှန်တကယ် နားလည်ပေးမှုနဲ့</span> 
+          ကျွန်တော့်ဘဝရဲ့ 
+          <span class="text-purple">ခက်ခဲဆုံးသော ကာလကို</span> ဖြတ်ကျော်ခဲ့တယ်...
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="time-label">📝 ဒီစာလေးရေးနေတဲ့ နေ့</div>
+        <div class="time-text">
+          <span class="text-blue">Nga' ကို အများကြီး တောင်းပန်ချင်တဲ့</span> 
+          <span class="text-pink">ဒီစာလေးကို ရေးနေတယ်</span>... 
+          Nga' <span class="text-red">အဆင်ပြေနေပြီလား</span>? 🥺
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIVIDER -->
+  <div class="section-divider">
+    <span>🤞</span>
+  </div>
+
+  <!-- REASONS TO COME BACK -->
+  <div class="section">
+    <div class="retro-card scroll-animate" style="max-width:600px;margin:0 auto 25px;">
+      <h2>🥺 မျှော်လင့်ချက်လေး <span class="text-pink">ရောင်ကြည်</span> Nga' ဆီက</h2>
+    </div>
+    <ul class="reason-list">
+      <li>
+        <span class="reason-num">1</span>
+        Nga' <span class="text-pink">Dance နေတာလေးတွေ</span> က ကျွန်တော့်ဘဝရဲ့ 
+        အသံထွက်အချစ်ဆုံးအမူအရာပါဘဲ 🎵
+      </li>
+      <li>
+        <span class="reason-num">2</span>
+        Nga' <span class="text-orange">လှုပ်ရှားမှုတစ်ခုတိုင်း</span> က 
+        ကျွန်တော့်ကို <span class="text-pink">ချစ်စရာကောင်းဖို့</span> 
+        ဆက်လက်ဖြစ်စေပါတယ် 💃
+      </li>
+      <li>
+        <span class="reason-num">3</span>
+         Nga' နဲ့ <span class="text-green">အတူတူရှိတိုင်း</span> 
+        ကျွန်တော့်ဘဝက <span class="text-yellow">ခွန်အားရှိလာပါတယ်</span> 🌈
+      </li>
+      <li>
+        <span class="reason-num">4</span>
+        <span class="text-purple">Nga' မရှိရင်</span> ကျွန်တော့်ဘဝက 
+        <span class="text-blue">အရောင်မဲ့သွားပြီ</span> 🎨
+      </li>
+      <li>
+        <span class="reason-num">5</span>
+        Nga' <span class="text-red">ပြောင်းလဲသွားပြီ</span>။ 
+        ကျွန်တော့်ထက် <span class="text-teal">ပိုကောင်း၊ ပိုဂရုစိုက်တဲ့သူ</span>
+        မရှိသေးဘူးမလား? 😢
+      </li>
+      <li>
+        <span class="reason-num">6</span>
+        <span class="text-pink">တစ်ခုတည်း</span> ပဲ... 
+        <span class="text-red">Nga'ကို ကျွန်တော်</span> 
+        <span class="text-orange">ဘယ်အချိန်မျိုးမှာမှ</span> 
+        မေ့နိုင်မှာ မဟုတ်ပါ 💪
+      </li>
+    </ul>
+  </div>
+
+  <!-- DIVIDER -->
+  <div class="section-divider">
+    <span>💎</span>
+  </div>
+
+  <!-- PROMISES -->
+  <div class="section">
+    <div class="retro-card scroll-animate" style="max-width:600px;margin:0 auto 25px;">
+      <h2>🤝 Nga' ကို ပေးမယ့် <span class="text-pink">တရားမျှတသော အတည်ပြုချက်</span></h2>
+    </div>
+    <div class="promises-grid scroll-animate">
+      <div class="promise-card">
+        <div class="promise-icon">🫂</div>
+        <div class="promise-text">Nga' ကို <span class="text-red">မရိုင်းမညှဉ်း</span> ပဲ <span class="text-pink">ချစ်ခြင်းမေတ္တာ</span> ပဲပေးမယ်</div>
+      </div>
+      <div class="promise-card">
+        <div class="promise-icon">👂</div>
+        <div class="promise-text">Nga' ပြောတာ <span class="text-blue">နားထောင်</span> ပေးမယ်။ <span class="text-green">အမြဲ</span></div>
+      </div>
+      <div class="promise-card">
+        <div class="promise-icon">🪞</div>
+        <div class="promise-text"><span class="text-orange">ကိုယ့်ကိုယ်ကို</span> ပြန်ပြင်ဆင်ပြီး <span class="text-purple">ပိုကောင်းအောင်</span> လုပ်မယ်</div>
+      </div>
+      <div class="promise-card">
+        <div class="promise-icon">🛡️</div>
+        <div class="promise-text">Nga' ကို <span class="text-teal">စောင့်ရှောက်</span> ပေးမယ်။ <span class="text-pink">တစ်သက်တာ</span></div>
+      </div>
+      <div class="promise-card">
+        <div class="promise-icon">😂</div>
+        <div class="promise-text">Nga' ကို <span class="text-yellow">အမြဲပျော်စေဖို့</span> ကြိုးစားမယ်။ <span class="text-green">တစ်နေ့မှ ပျော်ရွှင်မှုမပျောက်စေရအောင်</span></div>
+      </div>
+      <div class="promise-card">
+        <div class="promise-icon">💍</div>
+        <div class="promise-text">Nga' နဲ့ <span class="text-pink">တစ်သက်တာ</span> <span class="text-red">အတူတူ</span> နေဖို့ ဆုံးဖြတ်ထားပြီ</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIVIDER -->
+  <div class="section-divider">
+    <span>💌</span>
+  </div>
+
+  <!-- FINAL MESSAGE -->
+  <div class="section">
+    <div class="letter-paper scroll-animate">
+      <div class="greeting">Nga' ye... ❤️</div>
+      <div class="body-text">
+        <p>
+          Laika hpe hti ngut jang... 
+          <span class="text-pink">gara hku</span> myit daw 
+          dan da ai kun..
+        </p>
+        <p>
+          <span class="text-green">Nga'ကို ကျွန်တော် တွေ့ချင်တယ်..</span>။ 
+          <span class="text-purple">Nga'ကိုတွေ့ပြီး စကားအများကြီးပြောချင်တယ်..</span>။ 
+          <span class="text-orange">နီးစပ်ဖို့ ဝေးနေချိန် ညှာတာပေးပါ..</span>။
+        </p>
+        <p>
+           <span class="text-blue">ကျွန်တော့်တို့နှစ်ယောက်ရဲ့</span> 
+          <span class="text-pink">တိတ်ဆိတ်သွာတဲ့အချိန် ကျွန်တော်</span> ဆုအများကြီးတောင်းထားတယ်.. 🙏
+        </p>
+      </div>
+      <div class="signature">
+        <span class="heart-sign">❤️</span> 
+        Nga' na Future 
+        <span class="heart-sign">❤️</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- BUTTONS -->
+  <div class="buttons-section scroll-animate">
+    <h2 class="buttons-title">
+      🥺 <span class="text-pink">ဘာလုပ်မလဲ</span> ဆိုတာ ဆုံးဖြတ်ပေးပါ 🥺
+    </h2>
+    <p class="buttons-subtitle">
+      နောက်ဆုံးအကြိမ်... ကျွန်တော့်ကို ဖြေကြားပေးပါ 💕
+    </p>
+    <div class="btn-container">
+      <button class="btn-accept" onclick="acceptLove()">
+        💕 လက်ခံတယ် 💕
+      </button>
+      <button class="btn-no-accept" id="btnNoAccept" onclick="noAccept()">
+        💔 လက်ခံစရာ မရှိတော့ဘူး
+      </button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="retro-footer">
+    <div class="footer-hearts">💕💗💖💝💘</div>
+    <p>ဒီစာလေးကို <span class="text-gold">ချစ်ခြင်းမေတ္တာ</span> နဲ့ ရေးထားပါတယ်</p>
+    <p>Nga' ရဲ့ ဖြေကြားချက်ကို <span class="text-pink">စောင့်မျှော်</span> နေပါတယ်...</p>
+    <div class="footer-forever">
+      ✨ Logic Love ✨
+    </div>
+    <p style="margin-top:5px;font-size:12px;opacity:0.5;">
+      Made with ❤️ | Your Future JC
+    </p>
+  </footer>
+</div>
+
+<!-- ===== ACCEPT MODAL ===== -->
+<div class="modal-overlay" id="acceptModal">
+  <div class="modal-content">
+    <div class="modal-icon">🎉💕🎉</div>
+    <h3>Nga' hkap la ya sai! 🥰</h3>
+    <p>
+      Chyeju Kaba sai Nga' ye... ❤️<br>
+      ကျွန်တော် <span class="text-pink">တစ်သက်တာ</span> 
+      Nga'ကို <span class="text-red">ချစ်ပြီး</span> 
+      <span class="text-green">စောင့်ရှောက်</span> ပေးမှာပါနော်...<br><br>
+      ဒါက <span class="text-pink">အကောင်းဆုံး</span> ဖြေကြားချက်ပါ! 🎊
+    </p>
+    <button class="modal-close" onclick="closeModal('acceptModal')">
+      ❤️ အိုကေ၊ အတူတူနေမယ် ❤️
+    </button>
+  </div>
+</div>
+
+<!-- ===== NO ACCEPT MODAL ===== -->
+<div class="modal-overlay" id="noAcceptModal">
+  <div class="modal-content">
+    <div class="modal-icon">😭💔😭</div>
+    <h3>ကိုယ့်ရဲ့ ရင်ဘတ်က...</h3>
+    <p>
+      အရမ်း <span class="text-red">နာကျင်</span> သွားတယ်... 😢<br><br>
+      ဒါပေမဲ့ <span class="text-pink">Nga' ကို ပြန်လိုချင်တာ</span> 
+      တော့ <span class="text-orange">မပြောင်းလဲဘူး</span>...<br><br>
+      ကျွန်တော် <span class="text-blue">စောင့်နေမယ်</span>... 🥺
+    </p>
+    <button class="modal-close" onclick="closeModal('noAcceptModal')" style="background:var(--retro-blue);">
+      😢 နားလည်ပါတယ်...
+    </button>
+  </div>
+</div>
+
+<!-- ===== LOVE BAR ===== -->
+<div class="love-bar" id="loveBar">
+  💕 စာဖတ်နေပြီ... <span id="lovePercent">0</span>% ချစ်စိတ် တက်နေပြီ! 💕
+  <div class="progress-bar">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+</div>
+
+<!-- ===== MUSIC TOGGLE ===== -->
+<button class="music-toggle" id="musicToggle" onclick="toggleMusic()" title="Music">
+  🔉
+</button>
+
+<script>
+  // ===== FLOATING HEARTS BACKGROUND =====
+  function createFloatingHearts() {
+    const container = document.getElementById('floatingHearts');
+    const hearts = ['💕', '💗', '💖', '💓', '💘', '💝', '❤️', '💜', '🩷', '🩵'];
+    
+    for (let i = 0; i < 20; i++) {
+      const heart = document.createElement('span');
+      heart.className = 'floating-heart';
+      heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+      heart.style.left = Math.random() * 100 + '%';
+      heart.style.fontSize = (15 + Math.random() * 20) + 'px';
+      heart.style.animationDuration = (8 + Math.random() * 12) + 's';
+      heart.style.animationDelay = Math.random() * 10 + 's';
+      container.appendChild(heart);
+    }
+  }
+  createFloatingHearts();
+
+  // ===== TOUCH/MOUSE HEARTS =====
+  let heartThrottle = 0;
+  function createTouchHeart(x, y) {
+    const now = Date.now();
+    if (now - heartThrottle < 100) return;
+    heartThrottle = now;
+    
+    const heart = document.createElement('span');
+    heart.className = 'touch-heart';
+    const hearts = ['💕', '💗', '💖', '💓', '❤️', '💜', '🩷'];
+    heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+    heart.style.left = (x - 12) + 'px';
+    heart.style.top = (y - 12) + 'px';
+    heart.style.fontSize = (18 + Math.random() * 15) + 'px';
+    document.body.appendChild(heart);
+    
+    setTimeout(() => heart.remove(), 1500);
+  }
+
+  document.addEventListener('touchmove', function(e) {
+    const touch = e.touches[0];
+    createTouchHeart(touch.clientX, touch.clientY);
+  });
+
+  document.addEventListener('mousemove', function(e) {
+    if (Math.random() > 0.7) {
+      createTouchHeart(e.clientX, e.clientY);
+    }
+  });
+
+  document.addEventListener('click', function(e) {
+    createTouchHeart(e.clientX, e.clientY);
+    createTouchHeart(e.clientX + 10, e.clientY - 10);
+    createTouchHeart(e.clientX - 10, e.clientY + 5);
+  });
+
+  // ===== OPEN ENVELOPE =====
+  function openEnvelope() {
+    const intro = document.getElementById('introScreen');
+    const main = document.getElementById('mainContent');
+    
+    intro.classList.add('hidden');
+    setTimeout(() => {
+      intro.style.display = 'none';
+      main.classList.add('visible');
+      document.body.style.overflow = 'auto';
+    }, 800);
+  }
+
+  // ===== SCROLL ANIMATIONS =====
+  function handleScrollAnimations() {
+    const elements = document.querySelectorAll('.scroll-animate, .timeline-item, .reason-list li');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, index * 100);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    elements.forEach(el => observer.observe(el));
+  }
+  handleScrollAnimations();
+
+  // ===== SCROLL PROGRESS BAR =====
+  window.addEventListener('scroll', function() {
+    const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const scrolled = (winScroll / height) * 100;
+    
+    const loveBar = document.getElementById('loveBar');
+    const progressFill = document.getElementById('progressFill');
+    const lovePercent = document.getElementById('lovePercent');
+    
+    if (scrolled > 5) {
+      loveBar.classList.add('show');
+    } else {
+      loveBar.classList.remove('show');
+    }
+    
+    progressFill.style.width = scrolled + '%';
+    lovePercent.textContent = Math.round(scrolled);
+  });
+
+  // ===== ACCEPT LOVE =====
+  function acceptLove() {
+    document.getElementById('acceptModal').classList.add('active');
+    createConfetti();
+  }
+
+  // ===== NO ACCEPT =====
+  let noAcceptCount = 0;
+  function noAccept() {
+    noAcceptCount++;
+    const btn = document.getElementById('btnNoAccept');
+    
+    if (noAcceptCount === 1) {
+      btn.textContent = '💔 အခုမှ စဉ်းစားမယ်';
+      btn.style.background = 'linear-gradient(145deg, #ff6f00, #e65100)';
+    } else if (noAcceptCount === 2) {
+      btn.textContent = '🥺 နောက်ဆုံ တစ်ခါပဲ...';
+      btn.style.background = 'linear-gradient(145deg, #f9a825, #f57f17)';
+      btn.style.transform = 'scale(0.9)';
+    } else if (noAcceptCount === 3) {
+      btn.textContent = '😭 အရမ်းရင်နာတယ်...';
+      btn.style.background = 'linear-gradient(145deg, #e91e63, #c62828)';
+      btn.style.transform = 'scale(0.8)';
+    } else if (noAcceptCount === 4) {
+      btn.textContent = '💕 ဘယ်သူ့ကိုမှ လက်မခံဘူး!';
+      btn.style.background = 'linear-gradient(145deg, #e91e63, #c62828)';
+      btn.style.transform = 'scale(0.7)';
+      btn.style.opacity = '0.6';
+    } else if (noAcceptCount === 5) {
+      btn.textContent = '🥺🥺🥺';
+      btn.style.transform = 'scale(0.5)';
+      btn.style.opacity = '0.4';
+    } else {
+      document.getElementById('noAcceptModal').classList.add('active');
+    }
+  }
+
+  // ===== CLOSE MODAL =====
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('active');
+  }
+
+  // ===== CONFETTI =====
+  function createConfetti() {
+    const colors = ['#e91e63', '#ff6f00', '#fdd835', '#2e7d32', '#1565c0', '#6a1b9a', '#00bcd4'];
+    const emojis = ['💕', '💗', '💖', '🎉', '🎊', '✨', '❤️', '💝', '🥰'];
+    
+    for (let i = 0; i < 60; i++) {
+      const confetti = document.createElement('div');
+      confetti.className = 'confetti-piece';
+      
+      if (Math.random() > 0.5) {
+        confetti.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        confetti.style.fontSize = (15 + Math.random() * 20) + 'px';
+      } else {
+        confetti.style.width = (8 + Math.random() * 8) + 'px';
+        confetti.style.height = (8 + Math.random() * 8) + 'px';
+        confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      }
+      
+      confetti.style.left = Math.random() * 100 + 'vw';
+      confetti.style.animationDuration = (2 + Math.random() * 3) + 's';
+      confetti.style.animationDelay = Math.random() * 2 + 's';
+      
+      document.body.appendChild(confetti);
+      setTimeout(() => confetti.remove(), 5000);
+    }
+  }
+
+  // ===== MUSIC TOGGLE (placeholder) =====
+  let musicPlaying = false;
+  function toggleMusic() {
+    const btn = document.getElementById('musicToggle');
+    musicPlaying = !musicPlaying;
+    
+    if (musicPlaying) {
+      btn.textContent = '🔇';
+      btn.classList.add('playing');
+       //Add your audio: new Audio('img/valentine_song.mp3').play();
+    } else {
+      btn.textContent = '🔉';
+      btn.classList.remove('playing');
+    }
+  }
+
+  // ===== DAYS COUNTER ANIMATION =====
+  function animateCounter() {
+    const counter = document.getElementById('daysCount');
+    let count = 0;
+    const target = 90;
+    const increment = Math.ceil(target / 60);
+    
+    const timer = setInterval(() => {
+      count += increment;
+      if (count >= target) {
+        count = target;
+        clearInterval(timer);
+      }
+      counter.textContent = count;
+    }, 30);
+  }
+
+  // Start counter when main content is visible
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCounter();
+        observer.unobserve(entry.target);
+      }
+    });
+  });
+  
+  const daysEl = document.getElementById('daysCount');
+  if (daysEl) observer.observe(daysEl);
+
+  // ===== RETRO GLITCH EFFECT ON HOVER =====
+  document.querySelectorAll('.retro-card').forEach(card => {
+    card.addEventListener('mouseenter', function() {
+      this.style.animation = 'none';
+      this.offsetHeight; // trigger reflow
+    });
+  });
+
+  // ===== PREVENT SCROLL ON INTRO =====
+  document.body.style.overflow = 'hidden';
+
+  // ===== AUTO SHOW LOVE BAR AFTER 3 SECONDS =====
+  setTimeout(() => {
+    const loveBar = document.getElementById('loveBar');
+    if (!loveBar.classList.contains('show')) {
+      loveBar.classList.add('show');
+    }
+  }, 3000);
+</script>
+
+</body>
+</html>
