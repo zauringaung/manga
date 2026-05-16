@@ -1747,41 +1747,75 @@
   });
 
   // ===== ACCEPT LOVE =====
-  function acceptLove() {
-    document.getElementById('acceptModal').classList.add('active');
-    createConfetti();
-  }
+// ✅ Global Variable မှန်ကန်စွာ သတ်မှတ်ပါ
+let noAcceptCount = 0;
 
-  // ===== NO ACCEPT =====
-  let noAcceptCount = 0;
-  function noAccept() {
-    noAcceptCount++;
-    const btn = document.getElementById('btnNoAccept');
-    
-    if (noAcceptCount === 1) {
-      btn.textContent = '💔 အခုမှ စဉ်းစားမယ်';
-      btn.style.background = 'linear-gradient(145deg, #ff6f00, #e65100)';
-    } else if (noAcceptCount === 2) {
-      btn.textContent = '🥺 နောက်ဆုံ တစ်ခါပဲ...';
-      btn.style.background = 'linear-gradient(145deg, #f9a825, #f57f17)';
-      btn.style.transform = 'scale(0.9)';
-    } else if (noAcceptCount === 3) {
-      btn.textContent = '😭 အရမ်းရင်နာတယ်...';
-      btn.style.background = 'linear-gradient(145deg, #e91e63, #c62828)';
-      btn.style.transform = 'scale(0.8)';
-    } else if (noAcceptCount === 4) {
-      btn.textContent = '💕 ဘယ်သူ့ကိုမှ လက်မခံဘူး!';
-      btn.style.background = 'linear-gradient(145deg, #e91e63, #c62828)';
-      btn.style.transform = 'scale(0.7)';
-      btn.style.opacity = '0.6';
-    } else if (noAcceptCount === 5) {
-      btn.textContent = '🥺🥺🥺';
-      btn.style.transform = 'scale(0.5)';
-      btn.style.opacity = '0.4';
-    } else {
-      document.getElementById('noAcceptModal').classList.add('active');
-    }
+// 📩 Web3Forms Notification Function
+function sendWeb3FormsNotification(choice) {
+  const formData = new FormData();
+  formData.append('access_key', 'f37bd82c-9898-4366-85f0-7b9f90eb86d4'); // 👈 သင့် key ကို အစားထိုးပါ
+  formData.append('from_name', '💌 Apology Website');
+  formData.append('subject', `💝 ${choice === 'accept' ? 'လက်ခံခဲ့တယ်!' : 'လက်မခံဘူး...'}`);
+  formData.append('message', `ချစ်သူလေးက "${choice === 'accept' ? 'လက်ခံတယ်' : 'လက်မခံဘူး'}" ကို နှိပ်လိုက်ပါတယ်။\n🕒 ${new Date().toLocaleString('my-MM')}\n🌐 ${window.location.href}`);
+
+  fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    body: formData
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.success) console.log('✅ Notification sent successfully');
+    else console.log('❌ Web3Forms Error:', data.message);
+  })
+  .catch(err => {
+    console.error('🌐 Network/Request Error:', err);
+    // UI က မပျက်အောင် error ကို ဖျောက်ထားပါတယ်
+  });
+}
+
+// 💕 Accept Button
+function acceptLove() {
+  sendWeb3FormsNotification('accept');
+  document.getElementById('acceptModal').classList.add('active');
+  createConfetti();
+}
+
+// 💔 Reject Button (Progressive + Final Notification)
+function noAccept() {
+  noAcceptCount++;
+  const btn = document.getElementById('btnNoAccept');
+  console.log('🔢 noAcceptCount:', noAcceptCount); // Debug log
+
+  if (noAcceptCount === 1) {
+    btn.textContent = '💔 အခုမှ စဉ်းစားမယ်';
+    btn.style.background = 'linear-gradient(145deg, #ff6f00, #e65100)';
+  } else if (noAcceptCount === 2) {
+    btn.textContent = '🥺 ဒီတစ်ခါ နောက်ဆုံးဘဲ...';
+    btn.style.background = 'linear-gradient(145deg, #f9a825, #f57f17)';
+    btn.style.transform = 'scale(0.9)';
+  } else if (noAcceptCount === 3) {
+    btn.textContent = '😭 အရမ်းရင်နာတယ်...';
+    btn.style.background = 'linear-gradient(145deg, #e91e63, #c62828)';
+    btn.style.transform = 'scale(0.8)';
+  } else if (noAcceptCount === 4) {
+    btn.textContent = '💕 ဘယ်သူ့ကိုမှ လက်မခံဘူး!';
+    btn.style.transform = 'scale(0.7)';
+    btn.style.opacity = '0.6';
+  } else if (noAcceptCount === 5) {
+    btn.textContent = '🥺🥺🥺';
+    btn.style.transform = 'scale(0.5)';
+    btn.style.opacity = '0.4';
+  } else {
+    console.log('📩 Sending reject notification...');
+    sendWeb3FormsNotification('reject');
+    document.getElementById('noAcceptModal').classList.add('active');
   }
+}
+
+// 🚪 Modal Close Functions
+function closeModal(id) {
+  document.getElementById(id).classList.remove('active');
+}
 
   // ===== CLOSE MODAL =====
   function closeModal(id) {
